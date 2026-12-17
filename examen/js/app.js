@@ -2,8 +2,6 @@
 var nodos = [];     // nombres de los nodos
 var matriz = [];    // matriz[i][j] = distancia entre i y j (0 = sin conexión)
 
-function $(id) { return document.getElementById(id); }
-
 function crear(tag, texto, clase) {
   var e = document.createElement(tag);
   if (texto !== undefined) e.textContent = texto;
@@ -15,7 +13,7 @@ function crear(tag, texto, clase) {
 function guardarEnMatriz(tipo) {
 
   if (tipo === "nodo") {
-    var nombre = $("Nodo").value.trim();
+    var nombre = document.getElementById("Nodo").value.trim();
     if (nombre === "") { alert("Escribe un nombre para el nodo."); return; }
 
     var existe = nodos.some(function (n) { return n.toLowerCase() === nombre.toLowerCase(); });
@@ -29,15 +27,15 @@ function guardarEnMatriz(tipo) {
     for (var j = 0; j < nodos.length; j++) fila.push(0);
     matriz.push(fila);
 
-    $("Nodo").value = "";
-    $("Nodo").focus();
+    document.getElementById("Nodo").value = "";
+    document.getElementById("Nodo").focus();
   }
 
   if (tipo === "distancia") {
-    var a = parseInt($("selA").value, 10);
-    var b = parseInt($("selB").value, 10);
-    var d = parseFloat($("kilometro").value);
-    var aviso = $("avisoConexion");
+    var a = parseInt(document.getElementById("selA").value, 10);
+    var b = parseInt(document.getElementById("selB").value, 10);
+    var d = parseFloat(document.getElementById("kilometro").value);
+    var aviso = document.getElementById("avisoConexion");
 
     aviso.className = "aviso";
     if (isNaN(a) || isNaN(b)) { aviso.textContent = "Primero agrega al menos dos nodos."; return; }
@@ -49,7 +47,7 @@ function guardarEnMatriz(tipo) {
 
     aviso.className = "aviso ok";
     aviso.textContent = nodos[a] + " ↔ " + nodos[b] + ": " + d;
-    $("kilometro").value = "";
+    document.getElementById("kilometro").value = "";
   }
 
   refrescar();
@@ -108,11 +106,11 @@ function elegirMejor(rutas) {
 
 /* ---------- Botón Calcular ---------- */
 function calcular() {
-  var o = parseInt($("Desde").value, 10);
-  var d = parseInt($("Hasta").value, 10);
-  var res = $("resultado");
-  var rd = $("RD");
-  var mr = $("MR");
+  var o = parseInt(document.getElementById("Desde").value, 10);
+  var d = parseInt(document.getElementById("Hasta").value, 10);
+  var res = document.getElementById("resultado");
+  var rd = document.getElementById("RD");
+  var mr = document.getElementById("MR");
 
   rd.textContent = "";
   mr.textContent = "";
@@ -129,7 +127,7 @@ function calcular() {
     rd.textContent = "Sí hay una ruta directa (" + directa.km + ")";
   } else {
     rd.textContent = "No hay una ruta directa";
-    rd.className = "no hay una ruta directa";
+    rd.className = "no";
   }
 
   // Mejor ruta
@@ -151,7 +149,7 @@ function calcular() {
 /* ---------- Pantalla ---------- */
 function llenarSelects() {
   ["selA", "selB", "Desde", "Hasta"].forEach(function (id) {
-    var s = $(id), previo = s.value;
+    var s = document.getElementById(id), previo = s.value;
     s.textContent = "";
     nodos.forEach(function (n, i) {
       var o = crear("option", n);
@@ -164,15 +162,15 @@ function llenarSelects() {
 }
 
 function refrescar() {
-  var chips = $("listaNodos");
+  var chips = document.getElementById("listaNodos");
   chips.textContent = "";
   nodos.forEach(function (n) { chips.appendChild(crear("span", n, "chip")); });
   llenarSelects();
 }
 
 /* ---------- Eventos: los dos botones usan la misma función ---------- */
-$("btnNodo").addEventListener("click", function () { guardarEnMatriz("nodo"); });
-$("Nodo").addEventListener("keydown", function (e) { if (e.key === "Enter") guardarEnMatriz("nodo"); });
-$("btnConexion").addEventListener("click", function () { guardarEnMatriz("distancia"); });
-$("btncalcular").addEventListener("click", calcular);
+document.getElementById("btnNodo").addEventListener("click", function () { guardarEnMatriz("nodo"); });
+document.getElementById("Nodo").addEventListener("keydown", function (e) { if (e.key === "Enter") guardarEnMatriz("nodo"); });
+document.getElementById("btnConexion").addEventListener("click", function () { guardarEnMatriz("distancia"); });
+document.getElementById("btncalcular").addEventListener("click", calcular);
 refrescar();
